@@ -1,9 +1,23 @@
+/** 系统角色枚举 */
+export type UserRole = 'USER' | 'MERCHANT' | 'ADMIN'
+
+/** 角色中文名映射 */
+export const ROLE_LABEL: Record<UserRole, string> = {
+  USER: '普通用户',
+  MERCHANT: '商家',
+  ADMIN: '管理员',
+}
+
+/** 注册时可选角色（管理员不可自行注册） */
+export type RegisterRole = Extract<UserRole, 'USER' | 'MERCHANT'>
+
 export interface RegisterParams {
   username: string
   email: string
   emailCode: string
   password: string
   confirmPassword: string
+  role: RegisterRole
   phone?: string
 }
 
@@ -31,7 +45,7 @@ export interface UserInfo {
   email: string
   phone?: string
   avatar?: string
-  roles: string[]
+  role: UserRole
   createdAt: string
 }
 

@@ -16,6 +16,21 @@
       >
         <div class="login-title">注册账号</div>
 
+        <el-form-item label="注册身份" prop="role">
+          <el-radio-group v-model="form.role" size="large" class="role-group">
+            <el-radio-button value="USER">
+              <el-icon><User /></el-icon> 普通用户
+            </el-radio-button>
+            <el-radio-button value="MERCHANT">
+              <el-icon><Shop /></el-icon> 商家入驻
+            </el-radio-button>
+          </el-radio-group>
+          <div class="role-tip">
+            <span v-if="form.role === 'USER'">可浏览商品、下订单、管理个人账户</span>
+            <span v-else>可发布商品、管理店铺、查看订单数据</span>
+          </div>
+        </el-form-item>
+
         <el-form-item label="用户名" prop="username">
           <el-input
             v-model="form.username"
@@ -124,6 +139,7 @@ import { ElMessage } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import { User, Message, Key, Lock, Phone, Shop } from '@element-plus/icons-vue'
 import { register, sendEmailCode } from '@/api/auth'
+import type { RegisterRole } from '@/types/auth'
 
 const router = useRouter()
 const formRef = ref<FormInstance>()
@@ -133,6 +149,7 @@ const codeCooldown = ref(0)
 let cooldownTimer: ReturnType<typeof setInterval> | null = null
 
 const form = reactive({
+  role: 'USER' as RegisterRole,
   username: '',
   email: '',
   emailCode: '',
@@ -146,6 +163,9 @@ const validateConfirmPwd = (_: unknown, value: string, cb: (e?: Error) => void) 
 }
 
 const rules: FormRules = {
+  role: [
+    { required: true, message: '请选择注册身份', trigger: 'change' },
+  ],
   username: [
     { required: true, message: '请输入用户名', trigger: 'blur' },
     { min: 4, max: 20, message: '长度 4-20 位', trigger: 'blur' },
@@ -202,6 +222,7 @@ async function handleRegister() {
   submitting.value = true
   try {
     await register({
+      role: form.role,
       username: form.username,
       email: form.email,
       emailCode: form.emailCode,
@@ -317,6 +338,29 @@ async function handleRegister() {
   text-align: center;
   font-size: 12px;
   color: #999;
+}
+
+.role-group {
+  width: 100%;
+}
+
+.role-group :deep(.el-radio-button) {
+  flex: 1;
+}
+
+.role-group :deep(.el-radio-button__inner) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.role-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.5;
 }
 
 @media (max-width: 480px) {

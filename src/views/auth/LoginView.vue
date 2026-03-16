@@ -58,10 +58,11 @@
           class="login-btn"
           @click="handleLogin"
         >
+
           <span v-if="!submitting">登 录</span>
           <span v-else>登 录 中...</span>
         </el-button>
-
+        
         <div class="login-register">
           还没有账号？<router-link to="/register">立即注册</router-link>
         </div>
@@ -129,8 +130,13 @@ async function handleLogin() {
     }
 
     ElMessage.success('登录成功')
-    const redirect = (route.query.redirect as string) || '/'
-    router.push(redirect)
+    // 有 redirect 参数则跳回原页面，否则按角色跳转对应首页
+    const redirect = route.query.redirect as string
+    if (redirect) {
+      router.push(redirect)
+    } else {
+      router.push({ name: authStore.homeRouteName() })
+    }
   } catch {
     // error handled in request interceptor
   } finally {

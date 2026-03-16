@@ -38,14 +38,15 @@
 
 **请求体**
 
-| 字段            | 类型   | 必填 | 说明                          |
-| --------------- | ------ | ---- | ----------------------------- |
+| 字段            | 类型   | 必填 | 说明                              |
+| --------------- | ------ | ---- | --------------------------------- |
+| role            | string | 是   | 注册身份：`USER` 普通用户 / `MERCHANT` 商家（管理员不可自行注册） |
 | username        | string | 是   | 用户名（4-20位，字母/数字/下划线） |
-| email           | string | 是   | 邮箱地址                      |
-| emailCode       | string | 是   | 邮箱验证码（6位数字）          |
-| password        | string | 是   | 密码（8-20位，含字母和数字）   |
-| confirmPassword | string | 是   | 确认密码                      |
-| phone           | string | 否   | 手机号（11位）                 |
+| email           | string | 是   | 邮箱地址                          |
+| emailCode       | string | 是   | 邮箱验证码（6位数字）              |
+| password        | string | 是   | 密码（8-20位，含字母和数字）       |
+| confirmPassword | string | 是   | 确认密码                          |
+| phone           | string | 否   | 手机号（11位）                     |
 
 **响应示例**
 

@@ -24,7 +24,7 @@ export default defineConfig({
     proxy: {
       // 凡是请求路径以 /api 开头的，都会触发代理
       '/api': {
-        target: 'http://127.0.0.1:5000', // 你的 Flask 后端地址
+        target: 'http://127.0.0.1:8000', // 你的 Flask 后端地址
         changeOrigin: true,             // 允许跨域
         // 如果后端接口没有 /api 前缀，可以重写路径
         // rewrite: (path) => path.replace(/^\/api/, '') 
